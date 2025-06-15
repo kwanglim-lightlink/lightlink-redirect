@@ -1,9 +1,28 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>광림교회 LightLink 앱으로 이동 중...</title>
+  <style>
+    #store-buttons {
+      display: none;
+      margin-top: 10px;
+    }
+    button.store-btn {
+      margin-right: 10px;
+      padding: 8px 14px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #0078d4;
+      color: white;
+    }
+    button.store-btn:hover {
+      background-color: #005a9e;
+    }
+  </style>
   <script>
     window.onload = function () {
       var userAgent = navigator.userAgent || navigator.vendor || window.opera;
@@ -15,13 +34,29 @@
         // Apple 기기 → App Store로 이동
         window.location.href = "https://apps.apple.com/kr/app/%EA%B4%91%EB%A6%BC%EA%B5%90%ED%9A%8C-lightlink-%EA%B8%B0%EB%8F%84%EC%A0%9C%EB%AA%A9-%EC%95%B1/id6474467331";
       } else {
-        // 기타 (데스크탑 등) → 안내 페이지
-        document.getElementById("message").innerText = "모바일 기기에서 접속해 주세요 😊";
+        // 기타 (데스크탑 등) → 안내 메시지 및 버튼 표시
+        var messageEl = document.getElementById("message");
+        messageEl.innerText = "모바일 기기에서 접속해 주세요 😊";
+
+        var storeButtons = document.getElementById("store-buttons");
+        storeButtons.style.display = "block";
+
+        // 버튼 클릭 시 이동 함수
+        document.getElementById("btn-playstore").onclick = function () {
+          window.open("https://play.google.com/store/apps/details?id=com.kwanglim.lightlink&hl=ko", "_blank");
+        };
+        document.getElementById("btn-appstore").onclick = function () {
+          window.open("https://apps.apple.com/kr/app/%EA%B4%91%EB%A6%BC%EA%B5%90%ED%9A%8C-lightlink-%EA%B8%B0%EB%8F%84%EC%A0%9C%EB%AA%A9-%EC%95%B1/id6474467331", "_blank");
+        };
       }
     };
   </script>
 </head>
 <body>
   <p id="message">앱 스토어로 이동 중입니다. 잠시만 기다려 주세요...</p>
+  <div id="store-buttons">
+    <button class="store-btn" id="btn-playstore">Google Play 스토어로 이동</button>
+    <button class="store-btn" id="btn-appstore">Apple App 스토어로 이동</button>
+  </div>
 </body>
 </html>
