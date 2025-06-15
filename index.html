@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>광림교회 LightLink 앱으로 이동 중...</title>
+  <script>
+    window.onload = function () {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+      if (/android/i.test(userAgent)) {
+        // Android 기기 → Play Store로 이동
+        window.location.href = "https://play.google.com/store/apps/details?id=com.kwanglim.lightlink&hl=ko";
+      } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
+        // Apple 기기 → App Store로 이동
+        window.location.href = "https://apps.apple.com/kr/app/%EA%B4%91%EB%A6%BC%EA%B5%90%ED%9A%8C-lightlink-%EA%B8%B0%EB%8F%84%EC%A0%9C%EB%AA%A9-%EC%95%B1/id6474467331";
+      } else {
+        // 기타 (데스크탑 등) → 안내 페이지
+        document.getElementById("message").innerText = "모바일 기기에서 접속해 주세요 😊";
+      }
+    };
+  </script>
+</head>
+<body>
+  <p id="message">앱 스토어로 이동 중입니다. 잠시만 기다려 주세요...</p>
+</body>
+</html>
